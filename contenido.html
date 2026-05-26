@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personajes - Spider-Man WebFan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🕸️ Spider-Man WebFan</h1>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="contenido.html" class="active">Personajes</a>
+            <a href="noticias.html">Noticias</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Controles de Ordenamiento -->
+        <section class="controls">
+            <h3>Ordenar por:</h3>
+            <button id="btn-ordenar-nombre">Nombre 🔤</button>
+            <button id="btn-ordenar-edad">Edad 🎂</button>
+        </section>
+
+        <!-- Formulario (Sirve para Crear y Actualizar) -->
+        <section class="form-section">
+            <h3 id="form-title">Agregar Personaje</h3>
+            <form id="personaje-form">
+                <input type="hidden" id="personaje-id">
+                
+                <div class="form-group">
+                    <label for="nombre">Nombre del Personaje:</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Peter Parker">
+                </div>
+                <div class="form-group">
+                    <label for="descripcion">Descripción:</label>
+                    <textarea id="descripcion" required placeholder="Breve historia..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="habilidades">Habilidades (separadas por coma):</label>
+                    <input type="text" id="habilidades" required placeholder="Ej. Lanzar telarañas, Sentido arácnido">
+                </div>
+                <div class="form-group">
+                    <label for="url_imagen">URL Imagen:</label>
+                    <input type="url" id="url_imagen" required placeholder="https://enlace-de-la-foto.com/imagen.jpg">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edad">Edad:</label>
+                        <input type="number" id="edad" required min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="altura">Altura (cm):</label>
+                        <input type="number" id="altura" required min="0">
+                    </div>
+                </div>
+                <div class="form-group checkbox">
+                    <label for="esVillano">¿Es un villano?</label>
+                    <input type="checkbox" id="esVillano">
+                </div>
+                <button type="submit" id="btn-submit">Guardar Personaje</button>
+                <button type="button" id="btn-cancelar" class="btn-secondary" style="display:none;">Cancelar Edición</button>
+            </form>
+        </section>
+
+        <!-- Tarjetas de Contenido -->
+        <section class="cards-section">
+            <h2>Registrados en el Multiverso</h2>
+            <div id="cards-container" class="cards-grid">
+                <!-- Las tarjetas se generan dinámicamente con JS -->
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
